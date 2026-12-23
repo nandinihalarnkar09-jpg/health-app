@@ -32,13 +32,28 @@
 
 **People who tried a health app and stopped**
 
-**[TO DO: three real interviews. Use [the guide](research/interview-guide.md). For each: who, which app, how long, why they stopped, and whether it supports or contradicts the ranking below.]**
+I interviewed three women by message, using nine set questions. All three talked about period-tracking apps. Names are left out because this page is public.
+
+| | App | What they did in it | Still using it? | What they said |
+|---|---|---|---|---|
+| P1, early 30s | Flo | Added moods and activity | **Stopped**, about two months ago. It "just faded" | Nothing annoyed her and she trusted it. What would have kept her: "regular cycles" |
+| P2, late 20s | My Cycle | Entered dates, mood and symptoms | Yes. Sometimes forgets, then comes back | Simple, free features are enough, predictions mostly right |
+| P3, late 20s | Flo | Entered three past periods, then each new one | Yes | Practical, never paid |
+
+*Limit: only P1 had stopped, so this is one person who quit and two who stayed, not three who quit. None said she works shifts.* **[TO DO: two more people who tried a health app and stopped, ideally shift workers.]**
+
+What they taught me:
+
+- **Quitting can be silent.** P1 had no complaint at all. Low-star reviews, written by angry people, would never show her.
+- **She faded when the pattern did not fit.** I read "regular cycles" as meaning the app was less use to her when her body was not regular. That is my interpretation, from two words, but it points the same way as reason 2.
+- **Logging is fine when it is small and pays back.** P2 and P3 enter a little and get a clear answer: when is my next period? This **goes against** a simple reading of reason 1. The problem is not logging itself, but logging that costs more than it returns.
+- **Nobody minded the paywall,** because the free part did the job.
 
 **My three most important reasons, ranked**
 
-1. **The app hands the work to the user.** Typing in every meal is the top stated reason for quitting [1], and it shows up again as failed food entries [2] and four of the reviews. The person does the job; the app keeps the score.
-2. **The app assumes a regular day, then treats real life as failure.** Streaks, daily targets and fixed reminders only work if tomorrow looks like today. When it does not, people feel shame and stop [3]. One reviewer had no way to tell her app that she had just had a baby. The class guessed "too many features"; the deeper fault is a fixed plan with no way to say "today is different".
-3. **Money tricks break trust.** Hidden costs [1], the lowest-rated review topic [2], and the largest group in my log.
+1. **The app hands the work to the user.** Typing in every meal is the top stated reason for quitting [1], and it shows up again as failed food entries [2] and four of the reviews. The person does the job; the app keeps the score. P2 and P3 show the other side: people keep logging when it takes seconds and answers a question they have.
+2. **The app assumes a regular day, then treats real life as failure.** Streaks, daily targets and fixed reminders only work if tomorrow looks like today. When it does not, people feel shame and stop [3]. One reviewer had no way to tell her app that she had just had a baby. P1's app faded for her in what may be the same way. The class guessed "too many features"; the deeper fault is a fixed plan with no way to say "today is different".
+3. **Money tricks break trust.** Hidden costs [1], the lowest-rated review topic [2], and the largest group in my log. I rank it third because none of the three people I interviewed was bothered by cost.
 
 **The class's guesses:** H1 (too complex) is partly right, but the trouble is effort more than feature count. H2 (too expensive) is half right: surprise charges anger people more than price. H3 (ads) is weak, at one review in 33. H4 (too wordy) has no evidence either way, but I kept replies under 30 words.
 
@@ -51,7 +66,7 @@
 - **What he has tried.** A calorie app a colleague suggested*. It reminded him about breakfast at 8 am, when he was going to bed. After two night shifts his streak was gone, and so was he.
 - **Why it did not work.** The app knew the clock, but not his shift.
 
-Research supports the problem. In a review of 62 studies, irregular hours were the biggest influence on when shift workers ate, and shift type the biggest influence on what they ate; most food came from canteens [4]. In 144 comments by shift workers, sleepiness was the commonest motive for food choices, and break schedules were the main barrier to eating [5]. Neither study is about Goan hotels, so the fit is an assumption until I have tested it.
+Research supports the problem. In a review of 62 studies, irregular hours were the biggest influence on when shift workers ate, and shift type the biggest influence on what they ate; most food came from canteens [4]. In 144 comments by shift workers, sleepiness was the commonest motive for food choices, and break schedules were the main barrier to eating [5]. Neither study is about Goan hotels, and none of my interviews so far is with a shift worker, so the fit is an assumption until I have tested it.
 
 **Customers I considered and rejected**
 
@@ -156,7 +171,7 @@ Inputs 4 and 10 are the argument for AI. Rules cope with tidy messages and fail 
 
 1. **No calorie counting (F01).** *Weighed:* it is the class's first feature and the obvious AI demo. But it is error-prone with regional food (D11) and feeds reasons 1 and 2. *Chose:* cut it. *Would change my mind:* shift workers asking for numbers after a week of use.
 2. **AI reads, code plans.** *Weighed:* the AI could write the whole plan and sound more personal. But then nobody could test that sleep is protected. *Chose:* the AI turns words into actions, and code works out times. An automatic test runs all 216 three-shift combinations, apart from those where the roster itself clashes. *Would change my mind:* users finding the plan too rigid in ways that actions cannot fix.
-3. **How much to track.** *Weighed:* my first version tracked nothing, because logging is reason 1. But then he could never see what his shifts do to him, and it did not feel like a health app. *Chose:* four things, each one tap or a few words, all optional, with no streaks. *Would change my mind:* testers who stop tapping within a week, or who say the numbers make them feel judged.
+3. **How much to track.** *Weighed:* my first version tracked nothing, because logging is reason 1. But P2 and P3 happily log a little when it gives something back, and without any record he could never see what his shifts do to him, and it did not feel like a health app. *Chose:* four things, each one tap or a few words, all optional, with no streaks. *Would change my mind:* testers who stop tapping within a week, or who say the numbers make them feel judged.
 
 ## Q5. Build it, and user test
 
@@ -196,7 +211,7 @@ Inputs 4 and 10 are the argument for AI. Rules cope with tidy messages and fail 
 
 | Tool used | What it was used for | How I checked its output |
 |---|---|---|
-| Claude (Anthropic) | Proposed the customer and the concept; found and summarised the published sources; collected and coded the 33 reviews in the log; wrote the code and the automatic tests; ran the demo-mode tests; drafted this report | [TO DO: what you yourself checked, for example sources opened, app tried, decisions changed] |
+| Claude (Anthropic) | Proposed the customer and the concept; found and summarised the published sources; collected and coded the 33 reviews in the log; wrote the code and the automatic tests; ran the demo-mode tests; drafted this report; summarised my interview notes and removed the names | [TO DO: what you yourself checked, for example sources opened, app tried, decisions changed] |
 | Google Gemini | Reads rosters, messages and photos inside the live app | [TO DO: after the live AI test] |
 
 A classmate's public submission (Mangirish Bhende, Dempo Saathi, for adults over 60) was used as a reference for scope. Seeing it led me to add the tracking, food, health and help screens. They are written and designed separately: no code, text, images or evidence from it is used here.
