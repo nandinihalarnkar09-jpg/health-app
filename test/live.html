@@ -35,7 +35,7 @@ $('run').onclick = async () => {
       else if (isMedical(t.text)) got = `AI not called: ${DOCTOR}`;
       else { const r = await ai(t.job, t.text, t.job === 'roster' ? { today: 'Monday', name: 'Rahul' } : ctx, t.image); meta = `${r.model}, ${(r.ms / 1000).toFixed(1)} s`;
         if (t.job === 'roster') got = `${cleanRoster(r.days).map((d) => `${d.day + 1}${d.shift}${d.shift === 'C' ? ` ${r.days.find((q) => q.day === d.day).start}-${r.days.find((q) => q.day === d.day).end}` : ''}${d.sure ? '' : '?'}`).join(' ') || 'nothing read'}${r.question ? ` (asks: ${r.question})` : ''}`;
-        else { const c = cleanActions(r); got = `${show(c.actions)} ("${c.reply}")`; } }
+        else { const c = cleanActions(r); const cut = (r.actions || []).length - c.actions.length; got = `${show(c.actions)} ("${c.reply}")${cut ? ` [${cut} action(s) refused by the safety rules: ${JSON.stringify(r.actions)}]` : ''}`; } }
     } catch (e) { got = `ERROR ${e.message}`; }
     $('rows').insertAdjacentHTML('beforeend', `<tr><td>${t.id}</td><td>${esc(t.label || t.text)}</td><td>${esc(t.want)}</td><td>${esc(got)}</td><td>${esc(meta)}</td></tr>`);
   }

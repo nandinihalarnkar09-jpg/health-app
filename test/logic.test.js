@@ -51,3 +51,8 @@ test('calendar file has a sleep block', () => {
   assert.match(ics, /DTSTART:20260106T083000/);
   assert.equal(kind(makeShift('N')), 'night');
 });
+test('clock times are read however the AI writes them', () => {
+  assert.deepEqual(cleanRoster([{ day: 0, shift: 'C', start: '10am', end: '7:00 PM' }]), [{ day: 0, shift: 'C', start: 600, end: 1140, sure: true }]);
+  assert.equal(cleanRoster([{ day: 0, shift: 'C', start: 'late', end: '7pm' }]).length, 0);
+  assert.deepEqual(cleanActions({ actions: [{ type: 'move', item: 'nap', time: '5 pm' }] }).actions, [{ type: 'move', item: 'nap', time: '17:00' }]);
+});
