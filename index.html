@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulta Din</title>
+<meta name="description" content="Sleep, meals and tea, planned around your shift roster.">
+<meta name="theme-color" content="#16324F">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2316324F'/><path d='M6 16a10 10 0 0 0 20 0z' fill='%23FFC533'/></svg>">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <strong class="brand">Ulta Din</strong>
+  <nav id="nav" aria-label="Main" hidden>
+    <button data-go="today">Today</button><button data-go="week">Week</button><button data-go="roster">Roster</button>
+  </nav>
+</header>
+<main id="view" tabindex="-1"></main>
+<footer>Not medical advice. Ulta Din plans sleep and meals around shifts. It does not diagnose or treat anything. For a health problem see a doctor; in an emergency call <a href="tel:112">112</a>. Your roster stays in this browser. When AI is on, the words or photo you send are read by Google Gemini. <span id="mode"></span></footer>
+<div id="live" class="sr" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
