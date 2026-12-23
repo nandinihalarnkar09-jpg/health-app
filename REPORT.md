@@ -202,7 +202,20 @@ By the third run the instructions had been shaped by these inputs, so a clean re
 
 **User test**
 
-**[TO DO: one real rotating-shift worker. Use [the guide](research/interview-guide.md). Report what they did, what confused them, and what you changed, with the commit.]**
+P4, who works fixed nights and had quit a fitness app, tried the live app on 23 December 2026 and answered four questions by message.
+
+| Question | P4's answer |
+|---|---|
+| What did you do first? | "make the app fit my schedule" |
+| Where did you get stuck or confused? | "no it was perfect" |
+| Did the times suit your shift? | "yes" |
+| Would you use it again? | "yes always" |
+
+**What it shows.** Setting the shift came first, as intended, and the planned times suited a real night worker, which P5's old app did not manage.
+
+**What it does not show.** I did not watch the test, and P4 already knew me from the interview, so the praise may be partly politeness. One short try cannot tell whether anyone would still open the app after a month, which is the real question in Q1. P4's shifts are fixed, so nobody on a rotating roster has tested it yet.
+
+**What I changed.** Nothing after this test, because P4 reported no problem. The change P4 did cause came earlier: the interview answer about fixed nights led to "I always work nights" and "Same shifts as last time" (N06).
 
 ## References
 
