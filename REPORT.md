@@ -152,7 +152,7 @@ Inputs 4 and 10 are the argument for AI. Rules cope with tidy messages and fail 
 **My three hardest calls**
 
 1. **No calorie counting (F01).** *Weighed:* it is the class's first feature and the obvious AI demo. But it is error-prone with regional food (D11) and feeds reasons 1 and 2. *Chose:* cut it. *Would change my mind:* shift workers asking for numbers after a week of use.
-2. **AI reads, code plans.** *Weighed:* the AI could write the whole plan and sound more personal. But then nobody could test that sleep is protected. *Chose:* the AI turns words into actions, and code works out times. An automatic test checks all 216 three-shift combinations. *Would change my mind:* users finding the plan too rigid in ways that actions cannot fix.
+2. **AI reads, code plans.** *Weighed:* the AI could write the whole plan and sound more personal. But then nobody could test that sleep is protected. *Chose:* the AI turns words into actions, and code works out times. An automatic test runs all 216 three-shift combinations, apart from those where the roster itself clashes. *Would change my mind:* users finding the plan too rigid in ways that actions cannot fix.
 3. **Always ask him to check the roster.** *Weighed:* it adds a step to the first two minutes. But test 4 showed that a wrong day can pass silently, and one wrong shift spoils the week. *Chose:* a check screen that marks doubtful days. *Would change my mind:* live tests where the AI reads almost every real roster correctly.
 
 ## Q5. Build it, and user test
