@@ -1,6 +1,6 @@
 # Ulta Din
 
-**[TO DO: your full name]** · Roll No. **[TO DO: roll number]** · MAI-594 Introduction to Vibe Coding · AY 2026–27
+**Nandini Halarankar** · Roll No. **PGDM-AI-25-19** · MAI-594 Introduction to Vibe Coding · AY 2026–27
 
 > **For hotel staff on rotating shifts: paste the roster as it reached you, and Ulta Din plans sleep, food and tea around it, tracks water, rest and energy, and re-plans when the day goes wrong.**
 
