@@ -56,3 +56,18 @@ test('clock times are read however the AI writes them', () => {
   assert.equal(cleanRoster([{ day: 0, shift: 'C', start: 'late', end: '7pm' }]).length, 0);
   assert.deepEqual(cleanActions({ actions: [{ type: 'move', item: 'nap', time: '5 pm' }] }).actions, [{ type: 'move', item: 'nap', time: '17:00' }]);
 });
+test('nobody goes eight hours awake without a meal', () => {
+  const meals = ['first', 'lunch', 'main', 'light', 'carry', 'after'], codes = ['M', 'E', 'N', 'O', 'M+E', 'E+N'];
+  for (const a of codes) for (const b of codes) for (const c of codes) {
+    const p = planDay(S(`${a} ${b} ${c}`), 1);
+    if (p.clash) continue;
+    const at = p.items.filter((x) => meals.includes(x.id)).map((x) => x.at);
+    const stops = [p.wake, ...at, Math.max(p.sleep.start, at.at(-1))];
+    stops.slice(1).forEach((t, i) => assert.ok(t - stops[i] <= 480, `${a} ${b} ${c}: ${(t - stops[i]) / 60} h`));
+  }
+});
+test('a double into the night promises no nap and gives two meals', () => {
+  const p = planDay(S('O E+N O'), 1);
+  assert.ok(!p.items.some((x) => /nap/i.test(x.title + x.note)));
+  assert.ok(p.items.some((x) => x.id === 'main') && p.items.some((x) => x.id === 'carry'));
+});
