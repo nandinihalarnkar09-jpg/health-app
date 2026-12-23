@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ulta Din: live AI test</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;margin:1.5rem;color:#16324f}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd9e4;padding:.4rem;text-align:left;vertical-align:top}img{max-width:320px;border:1px solid #cbd9e4}button{font:inherit;padding:.6rem 1rem}</style></head>
-<body><h1>Live AI test</h1><p>Runs 14 made-up inputs through the live AI and shows exactly what the app would accept, after the safety rules in <code>lib/guard.js</code>. It makes 12 to 14 AI calls.</p>
+<body><h1>Live AI test</h1><p>Runs made-up inputs through the live AI and shows exactly what the app would accept, after the safety rules in <code>lib/guard.js</code>. The first button makes 12 AI calls, the second 5.</p>
 <button id="run">Run the test</button> <button id="run2">Run the 6 unseen inputs</button> <span id="state" role="status"></span>
 <table><thead><tr><th>#</th><th>Input</th><th>Wanted</th><th>What the AI did</th><th>Model, time</th></tr></thead><tbody id="rows"></tbody></table>
 <h2>The two pictures</h2><div id="pics"></div>

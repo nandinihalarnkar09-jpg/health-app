@@ -4,7 +4,8 @@
 
 > **For hotel staff on rotating shifts: paste the roster as it reached you, and Ulta Din plans sleep, food and tea around it, tracks water, rest and energy, and re-plans when the day goes wrong.**
 
-- **Live app:** https://nandinihalarnkar09-jpg.github.io/health-app/ (demo mode, without AI)
+- **Live app, with AI:** https://health-app-pied-delta.vercel.app
+- **Backup copy, without AI:** https://nandinihalarnkar09-jpg.github.io/health-app/
 - **Report:** [REPORT.md](REPORT.md)
 
 For a quick look, press **Try with sample data**. Not medical advice: the app does not diagnose or prescribe. All data shown is made up.
@@ -23,7 +24,7 @@ For a quick look, press **Try with sample data**. Not medical advice: the app do
 
 1. Import this repository at [vercel.com](https://vercel.com) (framework preset: Other).
 2. In **Settings → Environment Variables**, add `GEMINI_API_KEY` with a key from Google AI Studio. Set a low spending limit. Redeploy.
-3. Check the AI: `npm run test:inputs -- https://your-app.vercel.app`
+3. Check the AI: open `/test/live.html` on your site and press **Run the test**. Results so far are in [docs](docs/).
 
 Without a key, or on GitHub Pages, the app still opens and runs in demo mode.
 
