@@ -1,6 +1,6 @@
 # Report: Ulta Din
 
-**Nandini Halarankar · Roll No. PGDM-AI-25-19**
+**Nandini Halarnkar · Roll No. PGDM-AI-25-19**
 
 *"Ulta din" is Hindi for an upside-down day: the kind you have after a night shift.*
 
