@@ -178,11 +178,11 @@ async function tell(i, text, image) {
 // Carry out the approved actions, and say in plain words what was done.
 function apply(i, { actions, reply }) {
   const before = structuredClone({ shifts: state.shifts, logs: state.logs }), log = { ...emptyLog(), ...structuredClone(state.logs[i] || {}) }, done = [];
-  let plate = null, changed = false;
+  let plate = null, changed = false, refused = false;
   for (const a of actions) {
     if (a.type === 'plate') { plate = a; continue; }
     if (a.type === 'shift') {
-      const j = i + a.day; if (j >= state.shifts.length) { done.push('That day is not on your roster yet.'); continue; }
+      const j = i + a.day; if (j >= state.shifts.length) { done.push('That day is not on your roster yet.'); refused = true; continue; }
       state.shifts = state.shifts.with(j, makeShift(a.shift, state.hours, a.start, a.end));
       done.push(`${dayName(dateOf(j))} is now: ${shiftTitle(state.shifts[j]).toLowerCase()}.`);
     } else if (a.type === 'slept') { log.slept = a.hours; done.push(`Noted ${hrs(a.hours * 60)} of sleep.`); }
@@ -190,19 +190,19 @@ function apply(i, { actions, reply }) {
     else if (a.type === 'lighten') { log.light = true; done.push('Plan cut to the essentials.'); }
     else {
       const it = planDay(state.shifts, i, log).items.find((x) => x.id === a.item);
-      if (!it) continue;
+      if (!it) { refused = true; done.push(`There is no ${LABEL[a.item]} in this plan, so nothing to change there.`); continue; }
       if (a.type === 'drop') { log.dropped.push(a.item); done.push(`Dropped the ${LABEL[a.item]}.`); } else {
         const q = planDay(state.shifts, i, log); let t = toMin(a.time); if (t < q.wake) t += DAY;
         const end = t + (it.until ? it.until - it.at : 0), sh = q.shift;
         const bad = end > q.sleep.start || (sh.code !== 'O' && ['walk', 'nap'].includes(a.item) && t < sh.end && end > sh.start) || (a.item === 'caffeine' && t > q.sleep.start - 360);
-        if (bad) { done.push(`I did not move the ${LABEL[a.item]} to ${a.time}, because it would cut into sleep or your shift.`); continue; }
+        if (bad) { refused = true; done.push(`I did not move the ${LABEL[a.item]} to ${a.time}, because it would cut into sleep or your shift.`); continue; }
         log.moved[a.item] = t; done.push(`Moved the ${LABEL[a.item]} to ${a.time}.`);
       }
     }
     changed = true;
   }
   state.logs = { ...state.logs, [i]: log };
-  return { reply, done, plate, changed, before };
+  return { reply: refused ? '' : reply, done, plate, changed, before };   // never let a "done" stand when part of it was not
 }
 
 // ---------- week ----------
