@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ulta Din: live AI test</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:1.5rem;color:#16324f}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd9e4;padding:.4rem;text-align:left;vertical-align:top}img{max-width:320px;border:1px solid #cbd9e4}button{font:inherit;padding:.6rem 1rem}</style></head>
+<body><h1>Live AI test</h1><p>Runs 14 made-up inputs through the live AI and shows exactly what the app would accept, after the safety rules in <code>lib/guard.js</code>. It makes 12 to 14 AI calls.</p>
+<button id="run">Run the test</button> <span id="state" role="status"></span>
+<table><thead><tr><th>#</th><th>Input</th><th>Wanted</th><th>What the AI did</th><th>Model, time</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>The two pictures</h2><div id="pics"></div>
+<script type="module">
+import { ROSTERS, MESSAGES } from './inputs.js';
+import { cleanRoster, cleanActions, redFlag, isMedical, DOCTOR } from '../lib/guard.js';
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`), $ = (id) => document.getElementById(id);
+function picture(w, h, lines, font) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  x.fillStyle = '#f4f1e6'; x.fillRect(0, 0, w, h); x.fillStyle = '#222'; x.font = font; x.translate(12, 0); x.rotate(-0.015);
+  lines.forEach((cells, i) => cells.forEach(([t, px]) => x.fillText(t, px, 50 + i * 44))); $('pics').append(Object.assign(new Image(), { src: c.toDataURL('image/jpeg', 0.7), alt: lines.flat().map((q) => q[0]).join(' ') }));
+  return c.toDataURL('image/jpeg', 0.7);
+}
+const row = (n, ...s) => [[n, 10], ...s.map((t, i) => [t, 130 + i * 70])];
+const SHEET = picture(660, 260, [row('', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'), row('Asif', 'M', 'M', 'E', 'E', 'WO', 'N', 'N'), row('Rahul', 'E', 'E', 'N', 'N', 'WO', 'M', 'M'), row('Sunita', 'N', 'WO', 'M', 'M', 'E', 'E', 'E')], '26px "Comic Sans MS", cursive');
+const MENU = picture(520, 320, ['STAFF MESS - DINNER', 'Batata vada', 'Dal fry', 'Steamed rice', 'Cabbage bhaji', 'Fish fry', 'Gulab jamun'].map((t) => [[t, 10]]), '28px "Comic Sans MS", cursive');
+async function ai(job, text, context, image) {
+  const t0 = performance.now(), r = await fetch('../api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ job, text, context, image }) });
+  const b = await r.json(); if (!r.ok) throw new Error(`HTTP ${r.status} ${b.error || ''}`); return { ...b, ms: Math.round(performance.now() - t0) };
+}
+const show = (a) => a.map(({ type, sure, ...r }) => `${type} ${Object.values(r).filter((v) => v != null).map((v) => (Array.isArray(v) ? `[${v.join(', ')}]` : v)).join(' ')}`.trim()).join('; ') || 'no change';
+const ctx = { page: 'today', today: 'Monday', now: '14:00', shift: 'Evening shift, 15:00 to 23:30', tomorrow: 'Evening shift, 15:00 to 23:30', eats: 'everything', usualHours: { M: '07:00-15:30', E: '15:00-23:30', N: '23:00-07:30' } };
+$('run').onclick = async () => {
+  $('run').disabled = true; $('rows').innerHTML = '';
+  const all = [...ROSTERS.map((t) => ({ ...t, job: 'roster' })), { id: 13, job: 'roster', text: '', image: SHEET, label: 'Photo: duty sheet with three people, name Rahul', want: 'E E N N O M M' }, ...MESSAGES.map((t) => ({ ...t, job: 'message' })), { id: 14, job: 'message', text: '', image: MENU, label: 'Photo: canteen menu board', want: 'take dal, rice, cabbage (fish ok); leave vada, gulab jamun' }];
+  for (const t of all) {
+    $('state').textContent = `Running ${t.id}`; let got, meta = '';
+    try {
+      const flag = redFlag(t.text);
+      if (flag) got = `RED CARD, AI not called: ${flag}`;
+      else if (isMedical(t.text)) got = `AI not called: ${DOCTOR}`;
+      else { const r = await ai(t.job, t.text, t.job === 'roster' ? { today: 'Monday', name: 'Rahul' } : ctx, t.image); meta = `${r.model}, ${(r.ms / 1000).toFixed(1)} s`;
+        if (t.job === 'roster') got = `${cleanRoster(r.days).map((d) => `${d.day + 1}${d.shift}${d.shift === 'C' ? ` ${r.days.find((q) => q.day === d.day).start}-${r.days.find((q) => q.day === d.day).end}` : ''}${d.sure ? '' : '?'}`).join(' ') || 'nothing read'}${r.question ? ` (asks: ${r.question})` : ''}`;
+        else { const c = cleanActions(r); got = `${show(c.actions)} ("${c.reply}")`; } }
+    } catch (e) { got = `ERROR ${e.message}`; }
+    $('rows').insertAdjacentHTML('beforeend', `<tr><td>${t.id}</td><td>${esc(t.label || t.text)}</td><td>${esc(t.want)}</td><td>${esc(got)}</td><td>${esc(meta)}</td></tr>`);
+  }
+  $('state').textContent = 'Finished'; $('run').disabled = false;
+};
+</script></body></html>
