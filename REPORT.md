@@ -32,13 +32,13 @@
 
 **People who tried a health app and stopped**
 
-I interviewed four people by message, using nine set questions. Three talked about period-tracking apps and one, a night-shift worker, about a fitness club's app. Names are left out because this page is public.
+I interviewed four people by message, using nine set questions. Three talked about period-tracking apps and one about a fitness club's app. Two of the four work nights. Names are left out because this page is public.
 
 | | App | What they did in it | Still using it? | What they said |
 |---|---|---|---|---|
 | P1, early 30s | Flo | Added moods and activity | **Stopped**, about two months ago. It "just faded" | Nothing annoyed her and she trusted it. What would have kept her: "regular cycles" |
 | P2, late 20s | My Cycle | Entered dates, mood and symptoms | Yes. Sometimes forgets, then comes back | Simple, free features are enough, predictions mostly right |
-| P3, late 20s | Flo | Entered three past periods, then each new one | Yes | Practical, never paid |
+| **P3, late 20s, works nights** (freelance) | Flo | Entered three past periods, then each new one | Yes | Practical, never paid |
 | **P4, 33, works nights** | PFC Club, with a paid personal coach | Tracked custom meals, followed a workout plan | **Stopped** in November 2025, when the paid plan ended | "Couldn't track meals properly". Trusted the numbers. A lower price would have kept them. Uses nothing now |
 
 *Limit: two of the four had stopped (P1 and P4); P2 and P3 still use theirs.* **[TO DO: one more person who tried a health app and stopped.]**
@@ -48,6 +48,7 @@ What they taught me:
 - **Quitting can be silent.** P1 had no complaint at all. Low-star reviews, written by angry people, would never show her.
 - **She faded when the pattern did not fit.** I read "regular cycles" as meaning the app was less use to her when her body was not regular. That is my interpretation, from two words, but it points the same way as reason 2.
 - **Logging is fine when it is small and pays back.** P2 and P3 enter a little and get a clear answer: when is my next period? This **goes against** a simple reading of reason 1. The problem is not logging itself, but logging that costs more than it returns.
+- **The two night workers make a useful pair.** P3 kept an app that asks for a few dates a month. P4 quit one that asked for every meal. Two people prove nothing, but it suggests that working nights does not stop people using health apps; daily effort might.
 - **Paying did not fix logging.** P4 had a personal coach and still could not record meals properly. That supports reason 1, from someone who works nights.
 - **Price ends things; it need not feel like a trick.** P4 left when the plan ran out and wanted a cheaper one. P1 to P3 never paid and were content. This supports H2 (too expensive) more than my reviews did.
 
@@ -68,7 +69,7 @@ What they taught me:
 - **What he has tried.** A calorie app a colleague suggested*. It reminded him about breakfast at 8 am, when he was going to bed. After two night shifts his streak was gone, and so was he.
 - **Why it did not work.** The app knew the clock, but not his shift.
 
-Research supports the problem. In a review of 62 studies, irregular hours were the biggest influence on when shift workers ate, and shift type the biggest influence on what they ate; most food came from canteens [4]. In 144 comments by shift workers, sleepiness was the commonest motive for food choices, and break schedules were the main barrier to eating [5]. Neither study is about Goan hotels, and I have interviewed only one shift worker. P4 works nights, quit an app that could not handle their meals, and now uses nothing, which fits. But P4 did not say that the shifts were the cause, and I do not know whether the hours rotate, so the fit is still partly an assumption.
+Research supports the problem. In a review of 62 studies, irregular hours were the biggest influence on when shift workers ate, and shift type the biggest influence on what they ate; most food came from canteens [4]. In 144 comments by shift workers, sleepiness was the commonest motive for food choices, and break schedules were the main barrier to eating [5]. Neither study is about Goan hotels, and I have interviewed only two people who work nights. P3 happily uses a period app, which does not depend on daily hours. P4 quit an app that could not handle their meals, and now uses nothing, which fits. But P4 did not say that the shifts were the cause, and I do not know whether either person's hours rotate, so the fit is still partly an assumption.
 
 **Customers I considered and rejected**
 
