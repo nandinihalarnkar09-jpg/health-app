@@ -14,21 +14,21 @@
 
 **Reviews**
 
-33 public reviews with a complaint, 11 of Healthify and 22 of MyFitnessPal, coded by main complaint. The full log is in [research/review-log.csv](research/review-log.csv).
+40 one-star reviews from Google Play India: the 20 shown first for Healthify and for MyFitnessPal on 23 December 2026. Each was coded by its main complaint. The full log is in [research/review-log.csv](research/review-log.csv).
 
 | Main complaint | Healthify | MyFitnessPal | Total |
 |---|---|---|---|
-| Money and trust (refunds, sales calls, paywalls) | 8 | 1 | 9 |
-| Bugs and lost data | 0 | 7 | 7 |
-| Does not fit my life | 2 | 2 | 4 |
-| Effort of logging | 0 | 4 | 4 |
-| Missing feature | 0 | 3 | 3 |
-| Pressure and tone | 0 | 2 | 2 |
-| Wrong numbers | 0 | 2 | 2 |
-| Ads | 0 | 1 | 1 |
-| No clear reason | 1 | 0 | 1 |
+| Effort of logging or using it | 1 | 12 | 13 |
+| Bugs or broken tracking | 6 | 4 | 10 |
+| Money and trust | 4 | 4 | 8 |
+| Advice or coaching does not fit | 5 | 0 | 5 |
+| Missing connection to other apps | 2 | 0 | 2 |
+| Privacy | 1 | 0 | 1 |
+| Ads and upsell pop-ups | 1 | 0 | 1 |
 
-*Limit: the site these came from does not show star ratings, except one review marked 3 stars. They are negative, but I cannot show that they are 1–2 star.* **[TO DO: the brief asks for 30 reviews of 1–2 stars that you have read. Add them to the log from Google Play or the App Store, then update this table.]**
+Two different stories. **MyFitnessPal** lost loyal users, some after 10 to 20 years, when a 2026 redesign put more taps between them and their food log. One was uninstalling because the app had become "a barrier between me getting to eat my meal" [9]. **Healthify** upset people who had paid: coaches who changed or went quiet, and terms they learned about too late [10].
+
+*Limits: one redesign explains much of the first row, and "most relevant" is Google's choice, not a random sample.*
 
 **People who tried a health app and stopped**
 
@@ -56,11 +56,11 @@ What they taught me:
 
 **My three most important reasons, ranked**
 
-1. **The app hands the work to the user.** Typing in every meal is the top stated reason for quitting [1], and it shows up again as failed food entries [2] and four of the reviews. The person does the job; the app keeps the score. P2 and P3 show the other side: people keep logging when it takes seconds and answers a question they have.
-2. **The app assumes a regular day, then treats real life as failure.** Streaks, daily targets and fixed reminders only work if tomorrow looks like today. When it does not, people feel shame and stop [3]. One reviewer had no way to tell her app that she had just had a baby. P5 said it outright: her app's timings did not match night shifts. P1's app may have faded for a similar reason. The class guessed "too many features"; the deeper fault is a fixed plan with no way to say "today is different".
-3. **Money tricks break trust.** Hidden costs [1], the lowest-rated review topic [2], and the largest group in my log. P4 and P5 add plain price. I still rank it third: when asked what annoyed them, P4 named meal tracking and P5 named timing. Price was the last push, not the first problem.
+1. **The app hands the work to the user.** Typing in every meal is the top stated reason for quitting [1], and it shows up again as failed food entries [2] and it is the largest group of reviews, 13 of 40. The person does the job; the app keeps the score. P2 and P3 show the other side: people keep logging when it takes seconds and answers a question they have.
+2. **The app assumes a regular day, then treats real life as failure.** Streaks, daily targets and fixed reminders only work if tomorrow looks like today. When it does not, people feel shame and stop [3]. One reviewer could no longer adjust her app for pregnancy. P5 said it outright: her app's timings did not match night shifts. P1's app may have faded for a similar reason. The class guessed "too many features"; the deeper fault is a fixed plan with no way to say "today is different".
+3. **Money tricks break trust.** Hidden costs [1], the lowest-rated review topic [2], and 8 of the 40 reviews. P4 and P5 add plain price. I still rank it third: when asked what annoyed them, P4 named meal tracking and P5 named timing. Price was the last push, not the first problem.
 
-**The class's guesses:** H1 (too complex) is partly right, but the trouble is effort more than feature count. H2 (too expensive) is partly right: price helped to push P4 and P5 out, but in the reviews surprise charges anger people more. H3 (ads) is weak, at one review in 33. H4 (too wordy) has no evidence either way, but I kept replies under 30 words.
+**The class's guesses:** H1 (too complex) holds up, with a twist: MyFitnessPal's users did not object to its features, but to extra taps in front of the one they came for. H2 (too expensive) is partly right: price helped to push P4 and P5 out, but in the reviews surprise charges anger people more. H3 (ads) is weak as a main complaint, at one review in 40, though others mention it in passing. H4 (too wordy) has no evidence either way, but I kept replies under 30 words.
 
 ## Q2. Who exactly is your customer?
 
@@ -201,7 +201,8 @@ Inputs 4 and 10 are the argument for AI. Rules cope with tidy messages and fail 
 6. NIOSH Training for Nurses on Shift Work and Long Work Hours: Diet Suggestions for Night-Shift Nurses. https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod9/08.html
 7. The same, continued. https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod9/09.html
 8. Drake C, Roehrs T, Shambroom J, Roth T. Caffeine Effects on Sleep Taken 0, 3, or 6 Hours before Going to Bed. *Journal of Clinical Sleep Medicine* 2013;9(11):1195–1200. https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807
-9. Reviews: https://justuseapp.com/en/app/943712366/healthifyme-weight-loss-plan/reviews and https://justuseapp.com/en/app/341232718/myfitnesspal/reviews
+9. MyFitnessPal, one-star reviews (quoted review dated 8 June 2026), Google Play, read 23 December 2026. https://play.google.com/store/apps/details?id=com.myfitnesspal.android
+10. Healthify, one-star reviews, Google Play, read 23 December 2026. https://play.google.com/store/apps/details?id=com.healthifyme.basic
 
 ---
 
@@ -219,7 +220,7 @@ Inputs 4 and 10 are the argument for AI. Rules cope with tidy messages and fail 
 
 | Tool used | What it was used for | How I checked its output |
 |---|---|---|
-| Claude (Anthropic) | Proposed the customer and the concept; found and summarised the published sources; collected and coded the 33 reviews in the log; wrote the code and the automatic tests; ran the demo-mode tests; drafted this report; summarised my interview notes and removed the names | [TO DO: what you yourself checked, for example sources opened, app tried, decisions changed] |
+| Claude (Anthropic) | Proposed the customer and the concept; found and summarised the published sources; collected and coded the 40 reviews in the log; wrote the code and the automatic tests; ran the demo-mode tests; drafted this report; summarised my interview notes and removed the names | [TO DO: read the 40 reviews yourself, as the brief asks, and check my coding. Then say here what you checked, for example sources opened, app tried, decisions changed] |
 | Google Gemini | Reads rosters, messages and photos inside the live app | [TO DO: after the live AI test] |
 
 A classmate's public submission (Mangirish Bhende, Dempo Saathi, for adults over 60) was used as a reference for scope. Seeing it led me to add the tracking, food, health and help screens. They are written and designed separately: no code, text, images or evidence from it is used here.
