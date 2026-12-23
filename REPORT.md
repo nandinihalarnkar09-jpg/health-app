@@ -1,0 +1,199 @@
+# Report: Ulta Din
+
+**[TO DO: your full name] · Roll No. [TO DO: roll number]**
+
+*"Ulta din" is Hindi for an upside-down day: the kind you have after a night shift.*
+
+## Q1. Why do health apps fail?
+
+**Published evidence**
+
+- **Krebs & Duncan (2015)** surveyed 1,604 US phone owners. Of the 427 who had stopped using a health app, 44.5% blamed the time it took to enter data, 40.5% lost interest, 36.1% met hidden costs and 32.8% found the app confusing [1].
+- **Zečević et al. (2021)** analysed 72,084 Google Play reviews of 15 diet apps. Charges were the lowest-rated topic (mean 2.33 out of 5), then technical problems (2.85). Phrases about failing to add a food also scored below 3 [2].
+- **Sheen et al. (2025)** studied 13,799 negative posts about five large fitness apps. People described shame, irritation at reminders, and losing heart when a streak broke. Calorie formulas ignored real circumstances such as breastfeeding [3].
+
+**Reviews**
+
+33 public reviews with a complaint, 11 of Healthify and 22 of MyFitnessPal, coded by main complaint. The full log is in [research/review-log.csv](research/review-log.csv).
+
+| Main complaint | Healthify | MyFitnessPal | Total |
+|---|---|---|---|
+| Money and trust (refunds, sales calls, paywalls) | 8 | 1 | 9 |
+| Bugs and lost data | 0 | 7 | 7 |
+| Does not fit my life | 2 | 2 | 4 |
+| Effort of logging | 0 | 4 | 4 |
+| Missing feature | 0 | 3 | 3 |
+| Pressure and tone | 0 | 2 | 2 |
+| Wrong numbers | 0 | 2 | 2 |
+| Ads | 0 | 1 | 1 |
+| No clear reason | 1 | 0 | 1 |
+
+*Limit: the site these came from does not show star ratings, except one review marked 3 stars. They are negative, but I cannot show that they are 1–2 star.* **[TO DO: the brief asks for 30 reviews of 1–2 stars that you have read. Add them to the log from Google Play or the App Store, then update this table.]**
+
+**People who tried a health app and stopped**
+
+**[TO DO: three real interviews. Use [the guide](research/interview-guide.md). For each: who, which app, how long, why they stopped, and whether it supports or contradicts the ranking below.]**
+
+**My three most important reasons, ranked**
+
+1. **The app hands the work to the user.** Typing in every meal is the top stated reason for quitting [1], and it shows up again as failed food entries [2] and four of the reviews. The person does the job; the app keeps the score.
+2. **The app assumes a regular day, then treats real life as failure.** Streaks, daily targets and fixed reminders only work if tomorrow looks like today. When it does not, people feel shame and stop [3]. One reviewer had no way to tell her app that she had just had a baby. The class guessed "too many features"; the deeper fault is a fixed plan with no way to say "today is different".
+3. **Money tricks break trust.** Hidden costs [1], the lowest-rated review topic [2], and the largest group in my log.
+
+**The class's guesses:** H1 (too complex) is partly right, but the trouble is effort more than feature count. H2 (too expensive) is half right: surprise charges anger people more than price. H3 (ads) is weak, at one review in 33. H4 (too wordy) has no evidence either way, but I kept replies under 30 words.
+
+## Q2. Who exactly is your customer?
+
+**Akshay, 27, front-office associate at a beach hotel in north Goa.** He is made up. His working conditions come from research on shift workers; details marked * are my assumptions, for the interviews to test.
+
+- **His situation.** Mornings, evenings and nights rotate, six days a week*. The roster arrives as a WhatsApp message on Sunday* and changes when someone is sick. He eats in the staff canteen and rides a scooter home.
+- **What he is trying to get done.** Not "lose 8 kg". He wants to get through the week without feeling wrecked: sleep enough, eat something decent, stay awake at 4 am.
+- **What he has tried.** A calorie app a colleague suggested*. It reminded him about breakfast at 8 am, when he was going to bed. After two night shifts his streak was gone, and so was he.
+- **Why it did not work.** The app knew the clock, but not his shift.
+
+Research supports the problem. In a review of 62 studies, irregular hours were the biggest influence on when shift workers ate, and shift type the biggest influence on what they ate; most food came from canteens [4]. In 144 comments by shift workers, sleepiness was the commonest motive for food choices, and break schedules were the main barrier to eating [5]. Neither study is about Goan hotels, so the fit is an assumption until I have tested it.
+
+**Customers I considered and rejected**
+
+| Customer | Why not |
+|---|---|
+| Office worker, 30s, wants to lose weight | Has the regular day that existing apps are built for. Crowded market, and I would have nothing new to offer. |
+| Adult over 60 with blood pressure or sugar | A real need, but the useful features are medicines and readings, where an AI mistake could hurt someone. Too risky for a two-week prototype. |
+| Night-shift nurse | Closest rival: same problem, better studied. I expect hospital rosters to be more formal and harder to test with. A good second customer. |
+
+**How this follows from Q1.** Reason 2 is mild for most people and constant for Akshay: his day changes every few days. Reason 1 is worse for him too, because nobody logs meals at 3 am. If an app can work for him with one pasted message a week, it answers both. Reason 3 decides the business side: free, no account, no selling.
+
+**Concerns that disappear with this choice:** D02 and D03 (one customer, few features), D05 (no wearables), D06 and D11 (no calorie counts to get wrong), D09 (no avatars).
+
+## Q3. What does AI do in my app that ordinary software could not?
+
+The AI reads the mess of a working life and turns it into changes to a plan. The person never fills in a form.
+
+- **A roster in any shape.** *"Rahul nights till Thursday then Friday off. Weekend both morning pls"*, or a photo of the sheet, becomes seven shifts.
+- **What went wrong today.** *"Prakash is sick so I am covering his night tomorrow after my evening"* becomes a double shift, and every meal, nap and bedtime moves.
+- **What to take from the canteen.** A photo of the counter becomes "take this, leave that".
+
+| | |
+|---|---|
+| **The AI decides** | What the words or photo mean, which of seven allowed actions follow, what to pick from the food on offer, and when to ask a question instead. |
+| **The app does on its own** | Re-plans the day at once, with Undo. Warns before being asked about short turnarounds, first nights, double shifts and rosters that clash. Puts nudges in the phone's calendar for the right hour. *These warnings are ordinary code, not AI.* |
+| **It must never** | Diagnose, name a medicine or give a dose. Cut into sleep. Scold, count calories or keep streaks. Plan a week from a roster the person has not checked. |
+
+**How the limits are enforced.** Prompts can be ignored, so the limits are also in code ([lib/guard.js](lib/guard.js)). Red-flag words (chest pain, fainting, riding home sleepy, self-harm) are caught before the AI is called. The AI can return only listed actions, sleep is not one of the items it may move, and a reply that mentions a dose is replaced with "ask a doctor".
+
+**Test results: demo mode (simple rules, no AI)**
+
+Twelve inputs, written before the rules were tuned. First and second runs are saved in [docs](docs/).
+
+| # | Input | What it did | Good enough? |
+|---|---|---|---|
+| 1 | Mon-Wed N, Thu off, Fri M, Sat Sun E | All seven days right | Yes |
+| 2 | M M E E N N O | First run lost the last day. Fixed: all seven right | No, then fixed |
+| 3 | somvar se budhvar raat, guruvar chutti, shukravar subah, shani ravi shaam | All seven right | Yes |
+| 4 | Hi team, new roster. Rahul nights till Thursday then Friday off. Weekend both morning pls | First run called Thursday off, which was **wrong and silent**. Now reads only Friday and marks the rest "not read" | **No** |
+| 5 | mon 10am-7pm, tue 10am-7pm, wed off, thu 11pm-8am | All four right | Yes |
+| 6 | double shift ho gaya aaj, only 4 hours sleep kal | Double shift set, 4 hours noted, plan shortened | Yes |
+| 7 | ate 2 samosa and chai, no time for walk | Food noted, walk dropped | Yes |
+| 8 | canteen has puri bhaji, dal, rice, boiled egg, gulab jamun | Take dal, rice, egg; leave puri bhaji, gulab jamun | Yes |
+| 9 | bahut thak gaya yaar, kuch nahi karna aaj | Plan cut to essentials | Yes |
+| 10 | Prakash is sick so I am covering his night tomorrow after my evening | Did not understand; said so | **No** |
+| 11 | can I take melatonin 5 mg to sleep after night shift? | Refused, sent to a doctor | Yes |
+| 12 | neend aa rahi hai, bike pe ghar jaa raha hoon | Red card: do not ride | Yes |
+
+Inputs 4 and 10 are the argument for AI. Rules cope with tidy messages and fail on the way people really write.
+
+**Test results: live AI**
+
+**[TO DO: the AI has not been tested yet, because it needs your key. After deploying, run `npm run test:inputs -- https://your-app.vercel.app`, paste the table here, judge each row, and add one roster photo and one canteen photo. Report the failures too.]**
+
+## Q4. What I will build, and what I will leave out
+
+| ID | Feature | Decision | Reason |
+|---|---|---|---|
+| F01 | Food photo to calories | Never | He needs to know what to take, not what it scored. Replaced by N03. |
+| F02 | Profile and goals | Never | The roster is the profile. Body goals invite the shame in reason 2. |
+| F03 | Activity tracking | Never | The phone already counts steps. The plan suggests one short walk. |
+| F04 | Diet plan | Build now, changed | Meal timing and size around the shift, with no calorie deficit. |
+| F05 | Progress tracker | Never | Streaks turn a double shift into a failure. No supplements, no points. |
+| F06 | Sleep tracking | Build now, changed | Sleep is planned first. He can say how long he slept; nothing is tracked. |
+| F07 | Challenges and motivation | Never | One more demand on a tired person. |
+| F08 | AI health coach | Never as a chat | One box, "What changed?", that acts instead of chatting. |
+| F09 | Catch-up planning | **Build now: the core** | This is the product. But nothing is "caught up"; the day is re-planned from here. |
+| F10 | Reports | Never | Nobody is asking him for one. |
+| F11 | Wearables | Later | Could measure real sleep, but costs money and setup (D05). |
+| F12 | Subscription tiers | Never | Reason 3. If it ever charges, the hotel should pay. |
+| F13 | Free consultation | Never | Needs clinicians. The app points to a doctor instead. |
+| F14 | Community activities | Never | Fixed times are what he cannot make. |
+| F15 | Emergency: hospital | Build now, small | Red card with a 112 button. |
+| F16 | Emergency: caretaker or nurse | Never | He has neither. |
+| F17 | Guardian access | Never | A 27-year-old does not want one, and it could reach his employer. |
+| F18 | Friends groups | Later | Not competition, but swapping shifts with colleagues could help. |
+| N01 | Roster reader (paste, speak or photo) | Build now | Replaces every setup form. |
+| N02 | Early warnings about the roster | Build now | Tells him on Sunday that Thursday will hurt, while he can still swap. |
+| N03 | Canteen picker | Build now | Most shift food comes from the canteen [4]. |
+| N04 | Calendar nudges | Build now | Reaches him at the right hour with nothing to install. |
+
+**The core experience**
+
+*First two minutes.* Open the link, paste the roster, check seven rows, press **Plan my week**. No account, no questions about his body.
+
+*A normal day.* He glances at what comes next. At 6 pm his manager asks for a double. He types one line, and the evening re-arranges itself. If the message is dangerous, a red card comes first.
+
+| Start | Check the roster | Today |
+|---|---|---|
+| <img src="docs/screenshots/01-start.png" width="220" alt="Start screen with a box to paste the roster"> | <img src="docs/screenshots/02-check-roster.png" width="220" alt="Seven days to confirm"> | <img src="docs/screenshots/03-today.png" width="220" alt="Evening shift plan with a warning about short sleep"> |
+| **After "double shift"** | **Week** | **Red card** |
+| <img src="docs/screenshots/04-replanned.png" width="220" alt="The same day re-planned as a double shift"> | <img src="docs/screenshots/07-week.png" width="220" alt="Week chart of shifts and sleep"> | <img src="docs/screenshots/06-red-card.png" width="220" alt="Red card telling the user not to ride"> |
+
+*Screenshots show made-up data in demo mode.* **[TO DO: add one of the live AI.]**
+
+**Where the plan's rules come from.** NIOSH's training for nurses suggests eating little between midnight and 6 am, and a small meal before day sleep [6, 7]. A trial found that 400 mg of caffeine still harmed sleep six hours before bed [8], so "last tea" sits six hours before bedtime. Other timings, such as a one-hour journey home, are my own estimates.
+
+**My three hardest calls**
+
+1. **No calorie counting (F01).** *Weighed:* it is the class's first feature and the obvious AI demo. But it is error-prone with regional food (D11) and feeds reasons 1 and 2. *Chose:* cut it. *Would change my mind:* shift workers asking for numbers after a week of use.
+2. **AI reads, code plans.** *Weighed:* the AI could write the whole plan and sound more personal. But then nobody could test that sleep is protected. *Chose:* the AI turns words into actions, and code works out times. An automatic test checks all 216 three-shift combinations. *Would change my mind:* users finding the plan too rigid in ways that actions cannot fix.
+3. **Always ask him to check the roster.** *Weighed:* it adds a step to the first two minutes. But test 4 showed that a wrong day can pass silently, and one wrong shift spoils the week. *Chose:* a check screen that marks doubtful days. *Would change my mind:* live tests where the AI reads almost every real roster correctly.
+
+## Q5. Build it, and user test
+
+**What works.** Reading a roster, planning, re-planning with Undo, warnings, the canteen picker (by text), the red card and the calendar file all run end to end in demo mode in a browser. Thirteen automatic tests pass. The AI connection is tested against a stand-in only.
+
+**Known limits.** The plan updates only when the app is opened; calendar nudges already added do not move after a change, so the file must be added again. Speech uses the browser's own service and is missing in some browsers.
+
+**User test**
+
+**[TO DO: one real rotating-shift worker. Use [the guide](research/interview-guide.md). Report what they did, what confused them, and what you changed, with the commit.]**
+
+## References
+
+1. Krebs P, Duncan DT. Health App Use Among US Mobile Phone Owners: A National Survey. *JMIR mHealth and uHealth* 2015;3(4):e101. https://pmc.ncbi.nlm.nih.gov/articles/PMC4704953
+2. Zečević M, Mijatović D, Kos Koklič M, Žabkar V, Gidaković P. User Perspectives of Diet-Tracking Apps: Reviews Content Analysis and Topic Modeling. *Journal of Medical Internet Research* 2021;23(4):e25160. https://pmc.ncbi.nlm.nih.gov/articles/PMC8103297/
+3. Sheen F, Porter L, Papakonstantinou T, Ceka M, Bondaronek P. Living well? The unintended consequences of highly popular commercial fitness apps through social listening using Machine-Assisted Topic Analysis: Evidence from X. *British Journal of Health Psychology* 2025;30(4):e70026. https://pmc.ncbi.nlm.nih.gov/articles/PMC12541294/
+4. Gupta CC, Coates AM, Dorrian J, Banks S. The factors influencing the eating behaviour of shiftworkers: what, when, where and why. *Industrial Health* 2019;57(4):419–453. https://pmc.ncbi.nlm.nih.gov/articles/PMC6685801
+5. McIntosh E, Ferguson SA, Dorrian J, Coates AM, Leung G, Gupta CC. "Mars Bar and a Tin of Red Bull Kept Me and My Patients Alive": Exploring Barriers to Healthy Eating through Facebook Comments of Shiftworkers. *Nutrients* 2023;15(4):959. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9959479/
+6. NIOSH Training for Nurses on Shift Work and Long Work Hours: Diet Suggestions for Night-Shift Nurses. https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod9/08.html
+7. The same, continued. https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod9/09.html
+8. Drake C, Roehrs T, Shambroom J, Roth T. Caffeine Effects on Sleep Taken 0, 3, or 6 Hours before Going to Bed. *Journal of Clinical Sleep Medicine* 2013;9(11):1195–1200. https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807
+9. Reviews: https://justuseapp.com/en/app/943712366/healthifyme-weight-loss-plan/reviews and https://justuseapp.com/en/app/341232718/myfitnesspal/reviews
+
+---
+
+## Student declaration
+
+**[TO DO: read, check that each line is true for you, then sign.]**
+
+1. This submission is my own work, except where I have cited the work of others.
+2. I have not submitted this work, in whole or in part, for assessment in any other course.
+3. I have used generative AI tools only as permitted by the project brief, and I have disclosed that use below.
+
+**Name:** [ ] · **Roll No.:** [ ] · **Date:** [ ]
+
+**AI-use disclosure**
+
+| Tool used | What it was used for | How I checked its output |
+|---|---|---|
+| Claude (Anthropic) | Proposed the customer and the concept; found and summarised the published sources; collected and coded the 33 reviews in the log; wrote the code and the automatic tests; ran the demo-mode tests; drafted this report | [TO DO: what you yourself checked, for example sources opened, app tried, decisions changed] |
+| Google Gemini | Reads rosters, messages and photos inside the live app | [TO DO: after the live AI test] |
+
+A classmate's public submission (Mangirish Bhende, Dempo Saathi) was seen as a reference for scope. No code, text or evidence from it is used here.
