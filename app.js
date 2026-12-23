@@ -52,7 +52,7 @@ async function shrink(file) {
 function rosterPage() {
   const first = !state.shifts.length;
   view.innerHTML = `
-    ${first ? `<div><h1>Your shifts keep changing. Your health plan should too.</h1>
+    ${first ? `<div><h1>You work odd hours. Your health plan should fit them.</h1>
     <p class="lede">Ulta Din plans sleep and food around your roster, and keeps track of water, rest and energy. Start by pasting your shifts, the way they reached you.</p></div>` : `<div><h1>${state.name ? esc(state.name) : 'About you'}</h1><p class="lede">All of this is optional and stays on this device.</p></div>
     <section class="form"><label for="mname">Your name</label><input type="text" id="mname" autocomplete="off" value="${esc(state.name)}">
       <label for="mfood">What you eat</label><select id="mfood">${[['any', 'Everything'], ['egg', 'Vegetarian and eggs'], ['veg', 'Vegetarian']].map(([v, t]) => `<option value="${v}" ${state.food === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
@@ -64,10 +64,12 @@ function rosterPage() {
       ${first ? `<label for="rname">Your name, as written on the roster (optional)</label>
       <input type="text" id="rname" value="${esc(state.name)}" autocomplete="off">` : ''}
       <div class="row"><button class="btn">Read roster</button>${micButton('rtext')}${photoButton('Photo of roster')}
+      <button type="button" class="btn plain" id="nights">I always work nights</button>
+      ${first ? '' : '<button type="button" class="btn plain" id="again">Same shifts as last time</button>'}
       <button type="button" class="btn plain" id="sample">Try with sample data</button></div>
       <div id="out"></div>
     </form>
-    <details><summary>My hotel's shift times</summary><fieldset><legend class="sr">Shift times</legend>
+    <details><summary>My usual shift times</summary><fieldset><legend class="sr">Shift times</legend>
     ${['M', 'E', 'N'].map((c) => `<div><span>${NAMES[c]}</span><input type="time" aria-label="${NAMES[c]} starts" data-h="${c}.start" value="${fmt(state.hours[c].start)}"><span>to</span><input type="time" aria-label="${NAMES[c]} ends" data-h="${c}.end" value="${fmt(state.hours[c].end)}"></div>`).join('')}</fieldset></details>
     ${first ? '' : '<div><button class="btn plain" id="wipe">Delete everything on this device</button></div>'}`;
   const read = async (text, image) => {
@@ -82,6 +84,12 @@ function rosterPage() {
     checkRoster(days, by);
   };
   document.getElementById('rform').onsubmit = (e) => { e.preventDefault(); const t = document.getElementById('rtext').value.trim(); if (t) read(t); else say('Paste or type your shifts first.'); };
+  // Both shortcuts still go through the check screen, so days off can be corrected.
+  const nextSeven = (pick) => Array.from({ length: 7 }, (_, day) => { const d = midnight(); d.setDate(d.getDate() + day); return { day, sure: true, ...pick(d.getDay()) }; });
+  document.getElementById('nights').onclick = () => checkRoster(nextSeven((wd) => ({ shift: wd === 0 || wd === 6 ? 'O' : 'N' })), 'basic');
+  const again = document.getElementById('again');
+  if (again) again.onclick = () => { const by = {}; state.shifts.forEach((s, i) => { by[dateOf(i).getDay()] = s; });
+    checkRoster(nextSeven((wd) => { const s = by[wd]; return s ? { shift: s.code, start: s.start, end: s.end } : { shift: 'O', sure: false }; }), 'basic'); };
   document.getElementById('sample').onclick = () => { if (first || confirm('Replace what is here with made-up sample data?')) loadSample(); };
   const keep = (id, fn) => { const x = document.getElementById(id); if (x) x.onchange = () => { fn(x.value.trim()); save(); announce('Saved'); }; };
   keep('mname', (v) => { state.name = v.slice(0, 40); }); keep('mfood', (v) => { state.food = v; });

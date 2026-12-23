@@ -39,7 +39,7 @@ I interviewed five people by message, using nine set questions. Three talked abo
 | P1, early 30s | Flo | Added moods and activity | **Stopped**, about two months ago. It "just faded" | Nothing annoyed her and she trusted it. What would have kept her: "regular cycles" |
 | P2, late 20s | My Cycle | Entered dates, mood and symptoms | Yes. Sometimes forgets, then comes back | Simple, free features are enough, predictions mostly right |
 | **P3, late 20s, works nights** (freelance) | Flo | Entered three past periods, then each new one | Yes | Practical, never paid |
-| **P4, 33, works nights** | PFC Club, with a paid personal coach | Tracked custom meals, followed a workout plan | **Stopped** in November 2025, when the paid plan ended | "Couldn't track meals properly". Trusted the numbers. A lower price would have kept them. Uses nothing now |
+| **P4, 33, works fixed nights** | PFC Club, with a paid personal coach | Tracked custom meals, followed a workout plan | **Stopped** in November 2025, when the paid plan ended | "Couldn't track meals properly". Trusted the numbers. A lower price would have kept them. Uses nothing now |
 | **P5, 31, works nights** | Mad Muscle, from an Instagram ad, ₹2,000 a month | Meal plans, checklists, daily exercise | **Stopped** about six months ago, when it "felt like it was over charging" | "The timing was not matching my timings due to night shift". Did not trust the numbers: "with night shift it felt impossible". Uses nothing now |
 
 *Three of the five had stopped (P1, P4, P5). P2 and P3 still use theirs, and are here for contrast.*
@@ -73,7 +73,7 @@ What they taught me:
 
 Research supports the problem. In a review of 62 studies, irregular hours were the biggest influence on when shift workers ate, and shift type the biggest influence on what they ate; most food came from canteens [4]. In 144 comments by shift workers, sleepiness was the commonest motive for food choices, and break schedules were the main barrier to eating [5]. Neither study is about Goan hotels.
 
-**My interviews point the same way.** P5 works nights, paid ₹2,000 a month, and quit an app whose timings did not match her shifts. P4 works nights and quit one that could not handle their meals. Both now use nothing. What I still do not know: none of them told me they work in a hotel, or whether their hours *rotate*, so those two details of Akshay remain assumptions.
+**My interviews point the same way.** P5 works nights, paid ₹2,000 a month, and quit an app whose timings did not match her shifts. P4 works nights and quit one that could not handle their meals. Both now use nothing. **One thing did not match.** When I asked whether the hours change, P4 said night shift only. So a rotating roster is not the whole customer: people on fixed nights have the same problem. I kept Akshay, because changing shifts are the harder case, and added "I always work nights" and "Same shifts as last time" for people like P4. None of them told me they work in a hotel, so that part of Akshay remains an assumption.
 
 **Customers I considered and rejected**
 
@@ -155,6 +155,7 @@ Inputs 4 and 10 are the argument for AI. Rules cope with tidy messages and fail 
 | N03 | Canteen picker | Build now | Most shift food comes from the canteen [4]. |
 | N04 | Calendar nudges | Build now | Reaches him at the right hour with nothing to install. |
 | N05 | Energy check | Build now | One tap. "Drained" or "Low" shortens the plan at once, and it shows what each kind of shift costs him. |
+| N06 | Fixed nights, and repeat last roster | Build now | From P4's follow-up answer: the hours do not change, so retyping them each week is pointless effort. |
 
 **The core experience**
 
