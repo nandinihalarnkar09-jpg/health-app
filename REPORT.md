@@ -32,30 +32,32 @@
 
 **People who tried a health app and stopped**
 
-I interviewed three women by message, using nine set questions. All three talked about period-tracking apps. Names are left out because this page is public.
+I interviewed four people by message, using nine set questions. Three talked about period-tracking apps and one, a night-shift worker, about a fitness club's app. Names are left out because this page is public.
 
 | | App | What they did in it | Still using it? | What they said |
 |---|---|---|---|---|
 | P1, early 30s | Flo | Added moods and activity | **Stopped**, about two months ago. It "just faded" | Nothing annoyed her and she trusted it. What would have kept her: "regular cycles" |
 | P2, late 20s | My Cycle | Entered dates, mood and symptoms | Yes. Sometimes forgets, then comes back | Simple, free features are enough, predictions mostly right |
 | P3, late 20s | Flo | Entered three past periods, then each new one | Yes | Practical, never paid |
+| **P4, 33, works nights** | PFC Club, with a paid personal coach | Tracked custom meals, followed a workout plan | **Stopped** in November 2025, when the paid plan ended | "Couldn't track meals properly". Trusted the numbers. A lower price would have kept them. Uses nothing now |
 
-*Limit: only P1 had stopped, so this is one person who quit and two who stayed, not three who quit. None said she works shifts.* **[TO DO: two more people who tried a health app and stopped, ideally shift workers.]**
+*Limit: two of the four had stopped (P1 and P4); P2 and P3 still use theirs.* **[TO DO: one more person who tried a health app and stopped.]**
 
 What they taught me:
 
 - **Quitting can be silent.** P1 had no complaint at all. Low-star reviews, written by angry people, would never show her.
 - **She faded when the pattern did not fit.** I read "regular cycles" as meaning the app was less use to her when her body was not regular. That is my interpretation, from two words, but it points the same way as reason 2.
 - **Logging is fine when it is small and pays back.** P2 and P3 enter a little and get a clear answer: when is my next period? This **goes against** a simple reading of reason 1. The problem is not logging itself, but logging that costs more than it returns.
-- **Nobody minded the paywall,** because the free part did the job.
+- **Paying did not fix logging.** P4 had a personal coach and still could not record meals properly. That supports reason 1, from someone who works nights.
+- **Price ends things; it need not feel like a trick.** P4 left when the plan ran out and wanted a cheaper one. P1 to P3 never paid and were content. This supports H2 (too expensive) more than my reviews did.
 
 **My three most important reasons, ranked**
 
 1. **The app hands the work to the user.** Typing in every meal is the top stated reason for quitting [1], and it shows up again as failed food entries [2] and four of the reviews. The person does the job; the app keeps the score. P2 and P3 show the other side: people keep logging when it takes seconds and answers a question they have.
 2. **The app assumes a regular day, then treats real life as failure.** Streaks, daily targets and fixed reminders only work if tomorrow looks like today. When it does not, people feel shame and stop [3]. One reviewer had no way to tell her app that she had just had a baby. P1's app faded for her in what may be the same way. The class guessed "too many features"; the deeper fault is a fixed plan with no way to say "today is different".
-3. **Money tricks break trust.** Hidden costs [1], the lowest-rated review topic [2], and the largest group in my log. I rank it third because none of the three people I interviewed was bothered by cost.
+3. **Money tricks break trust.** Hidden costs [1], the lowest-rated review topic [2], and the largest group in my log. P4 adds plain price: the plan ended, and so did the habit. I still rank it third, because P4 names meal tracking as the annoyance, and the other three were not bothered by cost.
 
-**The class's guesses:** H1 (too complex) is partly right, but the trouble is effort more than feature count. H2 (too expensive) is half right: surprise charges anger people more than price. H3 (ads) is weak, at one review in 33. H4 (too wordy) has no evidence either way, but I kept replies under 30 words.
+**The class's guesses:** H1 (too complex) is partly right, but the trouble is effort more than feature count. H2 (too expensive) is partly right: P4 left over price, but in the reviews surprise charges anger people more. H3 (ads) is weak, at one review in 33. H4 (too wordy) has no evidence either way, but I kept replies under 30 words.
 
 ## Q2. Who exactly is your customer?
 
@@ -66,7 +68,7 @@ What they taught me:
 - **What he has tried.** A calorie app a colleague suggested*. It reminded him about breakfast at 8 am, when he was going to bed. After two night shifts his streak was gone, and so was he.
 - **Why it did not work.** The app knew the clock, but not his shift.
 
-Research supports the problem. In a review of 62 studies, irregular hours were the biggest influence on when shift workers ate, and shift type the biggest influence on what they ate; most food came from canteens [4]. In 144 comments by shift workers, sleepiness was the commonest motive for food choices, and break schedules were the main barrier to eating [5]. Neither study is about Goan hotels, and none of my interviews so far is with a shift worker, so the fit is an assumption until I have tested it.
+Research supports the problem. In a review of 62 studies, irregular hours were the biggest influence on when shift workers ate, and shift type the biggest influence on what they ate; most food came from canteens [4]. In 144 comments by shift workers, sleepiness was the commonest motive for food choices, and break schedules were the main barrier to eating [5]. Neither study is about Goan hotels, and I have interviewed only one shift worker. P4 works nights, quit an app that could not handle their meals, and now uses nothing, which fits. But P4 did not say that the shifts were the cause, and I do not know whether the hours rotate, so the fit is still partly an assumption.
 
 **Customers I considered and rejected**
 
