@@ -93,6 +93,7 @@ function rosterPage() {
 
 // Nothing is planned until the person has looked at what was read.
 function checkRoster(days, by) {
+  view.querySelectorAll('form .btn').forEach((b) => { b.disabled = false; });
   const today = midnight(), n = Math.max(7, days.at(-1).day + 1);
   const rows = Array.from({ length: n }, (_, i) => { const d = new Date(today); d.setDate(d.getDate() + i); return { d, got: days.find((x) => x.day === i) }; });
   const gaps = rows.filter((r) => !r.got || !r.got.sure).length;
