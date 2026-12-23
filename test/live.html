@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ulta Din: live AI test</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;margin:1.5rem;color:#16324f}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd9e4;padding:.4rem;text-align:left;vertical-align:top}img{max-width:320px;border:1px solid #cbd9e4}button{font:inherit;padding:.6rem 1rem}</style></head>
 <body><h1>Live AI test</h1><p>Runs 14 made-up inputs through the live AI and shows exactly what the app would accept, after the safety rules in <code>lib/guard.js</code>. It makes 12 to 14 AI calls.</p>
-<button id="run">Run the test</button> <span id="state" role="status"></span>
+<button id="run">Run the test</button> <button id="run2">Run the 6 unseen inputs</button> <span id="state" role="status"></span>
 <table><thead><tr><th>#</th><th>Input</th><th>Wanted</th><th>What the AI did</th><th>Model, time</th></tr></thead><tbody id="rows"></tbody></table>
 <h2>The two pictures</h2><div id="pics"></div>
 <script type="module">
-import { ROSTERS, MESSAGES } from './inputs.js';
+import { ROSTERS, MESSAGES, UNSEEN } from './inputs.js';
 import { cleanRoster, cleanActions, redFlag, isMedical, DOCTOR } from '../lib/guard.js';
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`), $ = (id) => document.getElementById(id);
 function picture(w, h, lines, font) {
@@ -24,10 +24,11 @@ async function ai(job, text, context, image) {
 }
 const show = (a) => a.map(({ type, sure, ...r }) => `${type} ${Object.values(r).filter((v) => v != null).map((v) => (Array.isArray(v) ? `[${v.join(', ')}]` : v)).join(' ')}`.trim()).join('; ') || 'no change';
 const ctx = { page: 'today', today: 'Monday', now: '14:00', shift: 'Evening shift, 15:00 to 23:30', tomorrow: 'Evening shift, 15:00 to 23:30', eats: 'everything', usualHours: { M: '07:00-15:30', E: '15:00-23:30', N: '23:00-07:30' } };
-$('run').onclick = async () => {
-  $('run').disabled = true; $('rows').innerHTML = '';
+$('run').onclick = () => go(false); $('run2').onclick = () => go(true);
+async function go(unseen) {
+  $('run').disabled = $('run2').disabled = true; $('rows').innerHTML = '';
   const all = [...ROSTERS.map((t) => ({ ...t, job: 'roster' })), { id: 13, job: 'roster', text: '', image: SHEET, label: 'Photo: duty sheet with three people, name Rahul', want: 'E E N N O M M' }, ...MESSAGES.map((t) => ({ ...t, job: 'message' })), { id: 14, job: 'message', text: '', image: MENU, label: 'Photo: canteen menu board', want: 'take dal, rice, cabbage (fish ok); leave vada, gulab jamun' }];
-  for (const t of all) {
+  for (const t of unseen ? UNSEEN : all) {
     $('state').textContent = `Running ${t.id}`; let got, meta = '';
     try {
       const flag = redFlag(t.text);
@@ -39,6 +40,6 @@ $('run').onclick = async () => {
     } catch (e) { got = `ERROR ${e.message}`; }
     $('rows').insertAdjacentHTML('beforeend', `<tr><td>${t.id}</td><td>${esc(t.label || t.text)}</td><td>${esc(t.want)}</td><td>${esc(got)}</td><td>${esc(meta)}</td></tr>`);
   }
-  $('state').textContent = 'Finished'; $('run').disabled = false;
-};
+  $('state').textContent = 'Finished'; $('run').disabled = $('run2').disabled = false;
+}
 </script></body></html>
