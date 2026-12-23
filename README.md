@@ -4,7 +4,7 @@
 
 > **For hotel staff on rotating shifts: paste the roster as it reached you, and Ulta Din plans sleep, meals and tea around it, then re-plans when the day goes wrong.**
 
-- **Live app:** [TO DO: paste your link]
+- **Live app:** https://nandinihalarnkar09-jpg.github.io/health-app/ (demo mode, without AI)
 - **Report:** [REPORT.md](REPORT.md)
 
 For a quick look, press **Use a sample roster**. Not medical advice: the app does not diagnose or prescribe. All data shown is made up.
