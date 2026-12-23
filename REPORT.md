@@ -63,7 +63,7 @@ Research supports the problem. In a review of 62 studies, irregular hours were t
 
 **How this follows from Q1.** Reason 2 is mild for most people and constant for Akshay: his day changes every few days. Reason 1 is worse for him too, because nobody logs meals at 3 am. If an app can work for him with one pasted message a week, it answers both. Reason 3 decides the business side: free, no account, no selling.
 
-**Concerns that disappear with this choice:** D02 and D03 (one customer, few features), D05 (no wearables), D06 and D11 (no calorie counts to get wrong), D09 (no avatars).
+**Concerns that disappear with this choice:** D02 and D03 (one customer, few features), D05 (no wearables), D11 and most of D06 (no calorie counts to get wrong; the other numbers are his own), D09 (no avatars).
 
 ## Q3. What does AI do in my app that ordinary software could not?
 
@@ -75,9 +75,9 @@ The AI reads the mess of a working life and turns it into changes to a plan. The
 
 | | |
 |---|---|
-| **The AI decides** | What the words or photo mean, which of seven allowed actions follow, what to pick from the food on offer, and when to ask a question instead. |
+| **The AI decides** | What the words or photo mean, which of ten allowed actions follow, what to pick from the food on offer, and when to ask a question instead. |
 | **The app does on its own** | Re-plans the day at once, with Undo. Warns before being asked about short turnarounds, first nights, double shifts and rosters that clash. Puts nudges in the phone's calendar for the right hour. *These warnings are ordinary code, not AI.* |
-| **It must never** | Diagnose, name a medicine or give a dose. Cut into sleep. Scold, count calories or keep streaks. Plan a week from a roster the person has not checked. |
+| **It must never** | Diagnose, name a medicine or give a dose. Cut into sleep. Scold, count calories or keep streaks. Send anything to anyone. Plan a week from a roster the person has not checked. |
 
 **How the limits are enforced.** Prompts can be ignored, so the limits are also in code ([lib/guard.js](lib/guard.js)). Red-flag words (chest pain, fainting, riding home sleepy, self-harm) are caught before the AI is called. The AI can return only listed actions, sleep is not one of the items it may move, and a reply that mentions a dose is replaced with "ask a doctor".
 
@@ -111,53 +111,56 @@ Inputs 4 and 10 are the argument for AI. Rules cope with tidy messages and fail 
 | ID | Feature | Decision | Reason |
 |---|---|---|---|
 | F01 | Food photo to calories | Never | He needs to know what to take, not what it scored. Replaced by N03. |
-| F02 | Profile and goals | Never | The roster is the profile. Body goals invite the shame in reason 2. |
-| F03 | Activity tracking | Never | The phone already counts steps. The plan suggests one short walk. |
+| F02 | Profile and goals | Build now, cut down | Name, what he eats, and one person to call, all optional. No weight, BMI or goal photo: body goals invite the shame in reason 2. |
+| F03 | Activity tracking | Build now, simple | Minutes moved, by one tap or one sentence. No steps or calories burned: his phone already counts steps. |
 | F04 | Diet plan | Build now, changed | Meal timing and size around the shift, with no calorie deficit. |
-| F05 | Progress tracker | Never | Streaks turn a double shift into a failure. No supplements, no points. |
-| F06 | Sleep tracking | Build now, changed | Sleep is planned first. He can say how long he slept; nothing is tracked. |
+| F05 | Progress tracker | Build now, changed | Water, sleep, movement and energy, set beside the shift worked that day. No streaks, scores, supplements or points. |
+| F06 | Sleep tracking | Build now | Sleep is planned first, then noted by tap or by words. Fewer than 5.5 hours shortens the day's plan. |
 | F07 | Challenges and motivation | Never | One more demand on a tired person. |
 | F08 | AI health coach | Never as a chat | One box, "What changed?", that acts instead of chatting. |
 | F09 | Catch-up planning | **Build now: the core** | This is the product. But nothing is "caught up"; the day is re-planned from here. |
-| F10 | Reports | Never | Nobody is asking him for one. |
+| F10 | Reports | Build now, small | A short weekly summary to copy, share, or show a doctor. He chooses where it goes. |
 | F11 | Wearables | Later | Could measure real sleep, but costs money and setup (D05). |
 | F12 | Subscription tiers | Never | Reason 3. If it ever charges, the hotel should pay. |
 | F13 | Free consultation | Never | Needs clinicians. The app points to a doctor instead. |
 | F14 | Community activities | Never | Fixed times are what he cannot make. |
-| F15 | Emergency: hospital | Build now, small | Red card with a 112 button. |
-| F16 | Emergency: caretaker or nurse | Never | He has neither. |
+| F15 | Emergency: hospital | Build now, small | "Help now" on every screen, and a red card, both calling 112. |
+| F16 | Emergency: caretaker or nurse | Build now, changed | He has no caretaker, but he can save one person to call. |
 | F17 | Guardian access | Never | A 27-year-old does not want one, and it could reach his employer. |
 | F18 | Friends groups | Later | Not competition, but swapping shifts with colleagues could help. |
 | N01 | Roster reader (paste, speak or photo) | Build now | Replaces every setup form. |
 | N02 | Early warnings about the roster | Build now | Tells him on Sunday that Thursday will hurt, while he can still swap. |
 | N03 | Canteen picker | Build now | Most shift food comes from the canteen [4]. |
 | N04 | Calendar nudges | Build now | Reaches him at the right hour with nothing to install. |
+| N05 | Energy check | Build now | One tap. "Drained" or "Low" shortens the plan at once, and it shows what each kind of shift costs him. |
 
 **The core experience**
 
 *First two minutes.* Open the link, paste the roster, check seven rows, press **Plan my week**. No account, no questions about his body.
 
-*A normal day.* He glances at what comes next. At 6 pm his manager asks for a double. He types one line, and the evening re-arranges itself. If the message is dangerous, a red card comes first.
+*A normal day.* He taps the water and energy buttons, and glances at what comes next. At 6 pm his manager asks for a double. He types one line, and the evening re-arranges itself. If the message is dangerous, a red card comes first. At the weekend, the **Health** screen shows his week with the shift under each day, so he can see that short sleep after nights is what drains him.
 
 | Start | Check the roster | Today |
 |---|---|---|
 | <img src="docs/screenshots/01-start.png" width="220" alt="Start screen with a box to paste the roster"> | <img src="docs/screenshots/02-check-roster.png" width="220" alt="Seven days to confirm"> | <img src="docs/screenshots/03-today.png" width="220" alt="Evening shift plan with a warning about short sleep"> |
-| **After "double shift"** | **Week** | **Red card** |
-| <img src="docs/screenshots/04-replanned.png" width="220" alt="The same day re-planned as a double shift"> | <img src="docs/screenshots/07-week.png" width="220" alt="Week chart of shifts and sleep"> | <img src="docs/screenshots/06-red-card.png" width="220" alt="Red card telling the user not to ride"> |
+| **Food** | **Health** | **Week** |
+| <img src="docs/screenshots/05-food.png" width="220" alt="Food screen with canteen advice and foods eaten today"> | <img src="docs/screenshots/08-health.png" width="220" alt="Health screen with sleep, energy, water and movement by shift"> | <img src="docs/screenshots/07-week.png" width="220" alt="Week chart of shifts and sleep"> |
+| **After "double shift"** | **Red card** | **Me** |
+| <img src="docs/screenshots/04-replanned.png" width="220" alt="The same day re-planned as a double shift"> | <img src="docs/screenshots/06-red-card.png" width="220" alt="Red card telling the user not to ride"> | <img src="docs/screenshots/10-me.png" width="220" alt="Optional profile and new roster"> |
 
 *Screenshots show made-up data in demo mode.* **[TO DO: add one of the live AI.]**
 
-**Where the plan's rules come from.** NIOSH's training for nurses suggests eating little between midnight and 6 am, and a small meal before day sleep [6, 7]. A trial found that 400 mg of caffeine still harmed sleep six hours before bed [8], so "last tea" sits six hours before bedtime. Other timings, such as a one-hour journey home, are my own estimates.
+**Where the plan's rules come from.** NIOSH's training for nurses suggests eating little between midnight and 6 am, and a small meal before day sleep [6, 7]. A trial found that 400 mg of caffeine still harmed sleep six hours before bed [8], so "last tea" sits six hours before bedtime. Other timings, such as a one-hour journey home, are my own estimates, and so are the round guides for water (8 glasses), sleep (7 hours) and movement (20 minutes).
 
 **My three hardest calls**
 
 1. **No calorie counting (F01).** *Weighed:* it is the class's first feature and the obvious AI demo. But it is error-prone with regional food (D11) and feeds reasons 1 and 2. *Chose:* cut it. *Would change my mind:* shift workers asking for numbers after a week of use.
 2. **AI reads, code plans.** *Weighed:* the AI could write the whole plan and sound more personal. But then nobody could test that sleep is protected. *Chose:* the AI turns words into actions, and code works out times. An automatic test runs all 216 three-shift combinations, apart from those where the roster itself clashes. *Would change my mind:* users finding the plan too rigid in ways that actions cannot fix.
-3. **Always ask him to check the roster.** *Weighed:* it adds a step to the first two minutes. But test 4 showed that a wrong day can pass silently, and one wrong shift spoils the week. *Chose:* a check screen that marks doubtful days. *Would change my mind:* live tests where the AI reads almost every real roster correctly.
+3. **How much to track.** *Weighed:* my first version tracked nothing, because logging is reason 1. But then he could never see what his shifts do to him, and it did not feel like a health app. *Chose:* four things, each one tap or a few words, all optional, with no streaks. *Would change my mind:* testers who stop tapping within a week, or who say the numbers make them feel judged.
 
 ## Q5. Build it, and user test
 
-**What works.** Reading a roster, planning, re-planning with Undo, warnings, the canteen picker (by text), the red card and the calendar file all run end to end in demo mode in a browser. Thirteen automatic tests pass. The AI connection is tested against a stand-in only.
+**What works.** Reading a roster, planning, re-planning with Undo, warnings, water, sleep, movement and energy tracking, the food log and canteen picker (by text), the weekly health view and summary, the red card and the calendar file all run end to end in demo mode in a browser. Thirteen automatic tests pass. The AI connection is tested against a stand-in only.
 
 **Known limits.** The plan updates only when the app is opened; calendar nudges already added do not move after a change, so the file must be added again. Speech uses the browser's own service and is missing in some browsers.
 
@@ -196,4 +199,4 @@ Inputs 4 and 10 are the argument for AI. Rules cope with tidy messages and fail 
 | Claude (Anthropic) | Proposed the customer and the concept; found and summarised the published sources; collected and coded the 33 reviews in the log; wrote the code and the automatic tests; ran the demo-mode tests; drafted this report | [TO DO: what you yourself checked, for example sources opened, app tried, decisions changed] |
 | Google Gemini | Reads rosters, messages and photos inside the live app | [TO DO: after the live AI test] |
 
-A classmate's public submission (Mangirish Bhende, Dempo Saathi) was seen as a reference for scope. No code, text or evidence from it is used here.
+A classmate's public submission (Mangirish Bhende, Dempo Saathi, for adults over 60) was used as a reference for scope. Seeing it led me to add the tracking, food, health and help screens. They are written and designed separately: no code, text, images or evidence from it is used here.

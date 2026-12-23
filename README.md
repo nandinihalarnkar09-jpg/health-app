@@ -2,12 +2,12 @@
 
 **[TO DO: your full name]** · Roll No. **[TO DO: roll number]** · MAI-594 Introduction to Vibe Coding · AY 2026–27
 
-> **For hotel staff on rotating shifts: paste the roster as it reached you, and Ulta Din plans sleep, meals and tea around it, then re-plans when the day goes wrong.**
+> **For hotel staff on rotating shifts: paste the roster as it reached you, and Ulta Din plans sleep, food and tea around it, tracks water, rest and energy, and re-plans when the day goes wrong.**
 
 - **Live app:** https://nandinihalarnkar09-jpg.github.io/health-app/ (demo mode, without AI)
 - **Report:** [REPORT.md](REPORT.md)
 
-For a quick look, press **Use a sample roster**. Not medical advice: the app does not diagnose or prescribe. All data shown is made up.
+For a quick look, press **Try with sample data**. Not medical advice: the app does not diagnose or prescribe. All data shown is made up.
 
 ## How it works
 
